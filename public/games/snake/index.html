@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🐍 Cat & Mouse | Snake Game</title>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css?v=100">
+    <link rel="stylesheet" href="/games/snake/style.css?v=100">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="game-bg-effects">
+        <div class="floating-paws" id="floatingPaws"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- Game Header -->
+    <header class="game-header">
+        <a href="/" class="back-btn">
+            <span class="back-icon">←</span>
+            <span class="back-text">Home</span>
+        </a>
+        <h1>
+            <span class="title-icon">🐱</span>
+            <span class="title-text">Cat & Mouse</span>
+        </h1>
+        <div class="game-stats">
+            <span class="high-score-badge" id="highScoreBadge">
+                <span class="badge-icon">👑</span>
+                <span class="badge-text">Best: </span>
+                <span class="badge-value" id="highScore">0</span>
+            </span>
+            <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                <span class="theme-icon-sun">☀️</span>
+                <span class="theme-icon-moon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        <div class="snake-card">
+            <!-- Scoreboard -->
+            <div class="snake-scoreboard">
+                <div class="score-display">
+                    <span class="score-icon">⭐</span>
+                    <span class="score-label">Score</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="speed-display">
+                    <span class="score-icon">⚡</span>
+                    <span class="speed-label">Speed</span>
+                    <span class="speed-value" id="speed">1</span>
+                </div>
+                <div class="length-display">
+                    <span class="score-icon">📏</span>
+                    <span class="score-label">Length</span>
+                    <span class="score-value" id="snakeLength">3</span>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="canvas-container" id="canvasContainer">
+                <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+                <!-- Start Overlay -->
+                <div class="game-overlay" id="startOverlay">
+                    <div class="overlay-content">
+                        <div class="overlay-icon">🐱</div>
+                        <h2>Cat & Mouse</h2>
+                        <p>Catch the mice to grow!</p>
+                        <button class="btn btn-primary btn-large btn-animated" id="startBtn">
+                            <span class="btn-text">Start Game</span>
+                            <span class="btn-icon">🐾</span>
+                        </button>
+                        <div class="controls-hint">
+                            <div class="hint-item">🎮 Use Arrow Keys or Swipe</div>
+                            <div class="hint-item">🐭 Eat mice to score</div>
+                            <div class="hint-item">⚠️ Avoid walls & yourself</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Over Overlay -->
+                <div class="game-overlay" id="gameOverOverlay" style="display: none;">
+                    <div class="overlay-content">
+                        <div class="overlay-icon game-over-icon">😿</div>
+                        <h2>Game Over!</h2>
+                        <div class="new-high" id="newHighScore" style="display: none;">
+                            <span class="trophy">🏆</span>
+                            <span>New High Score!</span>
+                        </div>
+                        <div class="final-stats">
+                            <div class="stat">
+                                <span class="stat-label">Score</span>
+                                <span class="stat-value" id="finalScore">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Length</span>
+                                <span class="stat-value" id="finalLength">3</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large btn-animated" id="restartBtn">
+                            <span class="btn-text">Play Again</span>
+                            <span class="btn-icon">🔄</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div class="mobile-controls" id="mobileControls">
+                <div class="control-row-top">
+                    <button class="control-btn" id="btnUp"><span>⬆️</span></button>
+                </div>
+                <div class="control-row-middle">
+                    <button class="control-btn" id="btnLeft"><span>⬅️</span></button>
+                    <div class="control-center">🐱</div>
+                    <button class="control-btn" id="btnRight"><span>➡️</span></button>
+                </div>
+                <div class="control-row-bottom">
+                    <button class="control-btn" id="btnDown"><span>⬇️</span></button>
+                </div>
+            </div>
+
+            <!-- Game Legend -->
+            <div class="game-legend">
+                <div class="legend-item cat">
+                    <span class="legend-icon">🐱</span>
+                    <span>You (Head)</span>
+                </div>
+                <div class="legend-item body">
+                    <span class="legend-icon">🐾</span>
+                    <span>Body</span>
+                </div>
+                <div class="legend-item food">
+                    <span class="legend-icon">🐭</span>
+                    <span>Food</span>
+                </div>
+                <div class="legend-item danger">
+                    <span class="legend-icon">💀</span>
+                    <span>Danger</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/games/snake/script.js?v=100"></script>
+</body>
+
+</html>

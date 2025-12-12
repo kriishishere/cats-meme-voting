@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Admin Panel | Cat Meme Voting</title>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css?v=100">
+    <link rel="stylesheet" href="/admin/style.css?v=100">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="admin-bg-effects">
+        <div class="floating-paws" id="floatingPaws"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="admin-login-container" id="adminLogin">
+        <div class="admin-login-card">
+            <div class="login-decoration">
+                <div class="deco-ring"></div>
+                <div class="deco-ring"></div>
+                <div class="deco-ring"></div>
+            </div>
+            <div class="admin-login-header">
+                <div class="login-icon">🔐</div>
+                <h1>Admin Panel</h1>
+                <p>Enter password to access the dashboard</p>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔑</span>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required autofocus>
+                        <span class="input-focus"></span>
+                    </div>
+                </div>
+                <div class="form-error" id="adminError"></div>
+                <button type="submit" class="btn btn-primary btn-animated btn-full">
+                    <span class="btn-text">Access Panel</span>
+                    <span class="btn-icon">🐾</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </form>
+            <a href="/" class="back-link">
+                <span class="back-icon">←</span>
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden until authenticated) -->
+    <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <a href="/" class="admin-logo">
+                    <span class="logo-icon">🐱</span>
+                    <span class="logo-text">Cat Memes</span>
+                </a>
+                <span class="admin-badge">
+                    <span class="badge-icon">⚙️</span>
+                    <span>Admin Panel</span>
+                </span>
+            </div>
+            <div class="admin-header-right">
+                <div class="admin-user">
+                    <span class="user-icon">👤</span>
+                    <span class="user-name">Administrator</span>
+                </div>
+                <button class="btn btn-danger btn-animated" id="adminLogoutBtn">
+                    <span class="btn-icon">🚪</span>
+                    <span class="btn-text">Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="admin-container">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h2>Welcome back, Admin! 👋</h2>
+                    <p>Manage your cat meme empire from here</p>
+                </div>
+                <div class="welcome-icon">🐱</div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card" data-stat="memes">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-wrapper">
+                        <div class="stat-icon">📷</div>
+                        <div class="stat-ring"></div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalMemes">0</div>
+                        <div class="stat-label">Total Memes</div>
+                        <div class="stat-trend up">
+                            <span class="trend-icon">↑</span>
+                            <span class="trend-text">Active</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" data-stat="users">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-wrapper">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-ring"></div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalUsers">0</div>
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-trend up">
+                            <span class="trend-icon">↑</span>
+                            <span class="trend-text">Growing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" data-stat="votes">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-wrapper">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-ring"></div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalVotes">0</div>
+                        <div class="stat-label">Total Votes</div>
+                        <div class="stat-trend up">
+                            <span class="trend-icon">↑</span>
+                            <span class="trend-text">Popular</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" data-stat="limit">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-wrapper">
+                        <div class="stat-icon">🎫</div>
+                        <div class="stat-ring"></div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="voteLimit">1</div>
+                        <div class="stat-label">Vote Limit</div>
+                        <div class="stat-trend neutral">
+                            <span class="trend-icon">•</span>
+                            <span class="trend-text">Per User</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="memes">
+                    <span class="tab-icon">📷</span>
+                    <span class="tab-text">Memes</span>
+                    <span class="tab-indicator"></span>
+                </button>
+                <button class="tab-btn" data-tab="users">
+                    <span class="tab-icon">👥</span>
+                    <span class="tab-text">Users</span>
+                    <span class="tab-indicator"></span>
+                </button>
+                <button class="tab-btn" data-tab="settings">
+                    <span class="tab-icon">⚙️</span>
+                    <span class="tab-text">Settings</span>
+                    <span class="tab-indicator"></span>
+                </button>
+            </div>
+
+            <!-- Memes Tab -->
+            <div class="tab-content active" id="memesTab">
+                <div class="section-header">
+                    <div class="section-title">
+                        <span class="title-icon">📷</span>
+                        <h2>Manage Memes</h2>
+                    </div>
+                    <button class="btn btn-primary btn-animated" id="addMemeBtn">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">Add Meme</span>
+                    </button>
+                </div>
+                <div class="meme-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Votes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="memesTableBody">
+                            <!-- Memes will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="tab-content" id="usersTab">
+                <div class="section-header">
+                    <div class="section-title">
+                        <span class="title-icon">👥</span>
+                        <h2>Registered Users</h2>
+                    </div>
+                </div>
+                <div class="meme-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Votes Remaining</th>
+                                <th>Memes Voted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settingsTab">
+                <div class="settings-section">
+                    <div class="settings-header">
+                        <span class="settings-icon">🎫</span>
+                        <h3>Vote Settings</h3>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <label>Default Vote Limit</label>
+                            <p>Maximum votes each user can cast</p>
+                        </div>
+                        <div class="setting-control">
+                            <input type="number" id="voteLimitInput" min="1" max="100" value="1">
+                            <button class="btn btn-primary btn-animated" id="updateVoteLimitBtn">
+                                <span class="btn-text">Update</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section danger-zone">
+                    <div class="settings-header">
+                        <span class="settings-icon">⚠️</span>
+                        <h3>Danger Zone</h3>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <label>Reset All Votes</label>
+                            <p>This will reset all meme votes to 0 and restore user vote limits</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn btn-danger btn-animated" id="resetVotesBtn">
+                                <span class="btn-icon">🗑️</span>
+                                <span class="btn-text">Reset All Votes</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Meme Modal -->
+    <div class="modal-overlay" id="memeModal">
+        <div class="modal">
+            <div class="modal-glow"></div>
+            <div class="modal-header">
+                <div class="modal-icon">📷</div>
+                <h2 id="memeModalTitle">Add New Meme</h2>
+            </div>
+            <form id="memeForm">
+                <input type="hidden" id="memeId">
+                <div class="form-group">
+                    <label for="memeTitle">
+                        <span class="label-icon">📝</span>
+                        <span>Meme Title</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="memeTitle" placeholder="Enter meme title" required>
+                        <span class="input-focus"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="memeImageUrl">
+                        <span class="label-icon">🔗</span>
+                        <span>Image URL</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="url" id="memeImageUrl" placeholder="https://example.com/image.jpg" required>
+                        <span class="input-focus"></span>
+                    </div>
+                </div>
+                <div class="image-preview" id="imagePreview">
+                    <img id="previewImg" src="" alt="Preview">
+                    <span class="preview-placeholder">
+                        <span class="placeholder-icon">🖼️</span>
+                        <span>Image Preview</span>
+                    </span>
+                </div>
+                <div class="form-error" id="memeError"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-animated" id="cancelMemeBtn">
+                        <span class="btn-text">Cancel</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-animated">
+                        <span class="btn-icon">💾</span>
+                        <span class="btn-text">Save Meme</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-glow"></div>
+            <div class="modal-header">
+                <div class="modal-icon warning">⚠️</div>
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-animated" id="confirmCancel">
+                    <span class="btn-text">Cancel</span>
+                </button>
+                <button class="btn btn-danger btn-animated" id="confirmOk">
+                    <span class="btn-icon">✓</span>
+                    <span class="btn-text">Confirm</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/admin/script.js?v=100"></script>
+</body>
+
+</html>

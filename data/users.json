@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "id": "1765478558048",
+      "username": "kriish",
+      "password": "kriish",
+      "votesRemaining": 0,
+      "votedMemes": [
+        "3"
+      ]
+    }
+  ],
+  "defaultVoteLimit": 1
+}

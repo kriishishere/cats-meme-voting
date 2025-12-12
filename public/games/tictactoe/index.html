@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭕ Cat Tic Tac Toe | Play vs AI</title>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css?v=102">
+    <link rel="stylesheet" href="/games/tictactoe/style.css?v=102">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭕</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="game-bg-effects">
+        <div class="floating-paws" id="floatingPaws"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- Game Header -->
+    <header class="game-header">
+        <a href="/" class="back-btn">
+            <span class="back-icon">←</span>
+            <span class="back-text">Home</span>
+        </a>
+        <h1>
+            <span class="title-icon">🐱</span>
+            <span class="title-text">Cat Tic Tac Toe</span>
+        </h1>
+        <div class="header-right">
+            <span class="difficulty-badge" id="difficultyBadge">
+                <span class="badge-icon">🎮</span>
+                <span class="badge-text" id="difficultyText">Easy</span>
+            </span>
+            <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                <span class="theme-icon-sun">☀️</span>
+                <span class="theme-icon-moon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        <div class="game-card">
+            <!-- Scoreboard -->
+            <div class="scoreboard">
+                <div class="score-item player">
+                    <span class="score-icon">🐱</span>
+                    <span class="score-label">You</span>
+                    <span class="score-value" id="playerScore">0</span>
+                </div>
+                <div class="score-item draws">
+                    <span class="score-icon">🤝</span>
+                    <span class="score-label">Draws</span>
+                    <span class="score-value" id="drawScore">0</span>
+                </div>
+                <div class="score-item ai">
+                    <span class="score-icon">🤖</span>
+                    <span class="score-label">AI</span>
+                    <span class="score-value" id="aiScore">0</span>
+                </div>
+            </div>
+
+            <!-- Game Status -->
+            <div class="game-status" id="gameStatus">
+                <span class="status-icon">🐱</span>
+                <span class="status-text">Your turn!</span>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-board" id="gameBoard">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+                <div class="winning-line" id="winningLine"></div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="btn btn-secondary btn-animated" id="restartBtn">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">New Game</span>
+                </button>
+                <button class="btn btn-danger btn-animated" id="resetScoresBtn">
+                    <span class="btn-icon">🗑️</span>
+                    <span class="btn-text">Reset Scores</span>
+                </button>
+            </div>
+
+            <!-- Difficulty Progress -->
+            <div class="difficulty-info">
+                <div class="difficulty-header">
+                    <span class="difficulty-icon">📈</span>
+                    <span class="difficulty-label">AI Difficulty Progress</span>
+                </div>
+                <p>Win games to increase the AI difficulty!</p>
+                <div class="difficulty-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-markers">
+                        <span class="marker" data-level="Easy">Easy</span>
+                        <span class="marker" data-level="Medium">Medium</span>
+                        <span class="marker" data-level="Hard">Hard</span>
+                        <span class="marker" data-level="Expert">Expert</span>
+                    </div>
+                </div>
+                <div class="progress-label">
+                    <span id="winsToNext">Win <span id="winsNeeded">3</span> more to level up!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-glow"></div>
+            <div class="result-icon" id="resultIcon">🐱</div>
+            <h2 id="resultTitle">You Win!</h2>
+            <p id="resultMessage">Great job, cat lover!</p>
+            <button class="btn btn-primary btn-large btn-animated" id="playAgainBtn">
+                <span class="btn-text">Play Again</span>
+                <span class="btn-icon">🐾</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/games/tictactoe/script.js?v=103"></script>
+</body>
+
+</html>

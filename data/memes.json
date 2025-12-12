@@ -1,0 +1,94 @@
+{
+  "memes": [
+    {
+      "id": "1",
+      "title": "Grumpy Cat",
+      "imageUrl": "https://picsum.photos/seed/grumpy/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "2",
+      "title": "Keyboard Cat",
+      "imageUrl": "https://picsum.photos/seed/keyboard/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "3",
+      "title": "Nyan Cat",
+      "imageUrl": "https://picsum.photos/seed/nyan/400/300",
+      "votes": 1,
+      "voters": [
+        {
+          "odIresu": "1765478558048",
+          "username": "kriish",
+          "votedAt": "2025-12-12T09:26:36.548Z"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Ceiling Cat",
+      "imageUrl": "https://picsum.photos/seed/ceiling/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "5",
+      "title": "Chemistry Cat",
+      "imageUrl": "https://picsum.photos/seed/chemistry/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "6",
+      "title": "Business Cat",
+      "imageUrl": "https://picsum.photos/seed/business/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "7",
+      "title": "Surprised Cat",
+      "imageUrl": "https://picsum.photos/seed/surprised/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "8",
+      "title": "Smudge the Cat",
+      "imageUrl": "https://picsum.photos/seed/smudge/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "9",
+      "title": "Crying Cat",
+      "imageUrl": "https://picsum.photos/seed/crying/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "10",
+      "title": "Laser Cat",
+      "imageUrl": "https://picsum.photos/seed/laser/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "11",
+      "title": "Cute Kitten",
+      "imageUrl": "https://picsum.photos/seed/kitten/400/300",
+      "votes": 0,
+      "voters": []
+    },
+    {
+      "id": "12",
+      "title": "Cat in Box",
+      "imageUrl": "https://picsum.photos/seed/catbox/400/300",
+      "votes": 0,
+      "voters": []
+    }
+  ]
+}
